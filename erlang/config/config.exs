@@ -5,5 +5,4 @@ config :opentelemetry,
   traces_exporter: :otlp
 
 config :opentelemetry_exporter,
-  otlp_protocol: :http_json,
-  otlp_compression: :none
+  otlp_protocol: :http_json

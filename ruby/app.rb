@@ -24,10 +24,8 @@ puts "Service name: #{SERVICE_NAME}"
 
 # Configure OpenTelemetry SDK for Traces
 # Explicitly set the endpoint for the OTLP exporter
-# Disable gzip compression to ensure compatibility with kopai
 trace_exporter = OpenTelemetry::Exporter::OTLP::Exporter.new(
-  endpoint: TRACES_ENDPOINT,
-  compression: 'none'
+  endpoint: TRACES_ENDPOINT
 )
 
 OpenTelemetry::SDK.configure do |c|
@@ -56,8 +54,7 @@ begin
   metrics_endpoint = "#{OTEL_ENDPOINT}/v1/metrics"
   puts "Metrics endpoint: #{metrics_endpoint}"
   metrics_exporter = OpenTelemetry::Exporter::OTLP::Metrics::MetricsExporter.new(
-    endpoint: metrics_endpoint,
-    compression: 'none'
+    endpoint: metrics_endpoint
   )
 
   # Create a MeterProvider and add the metric reader
@@ -97,8 +94,7 @@ begin
   puts "Logs endpoint: #{logs_endpoint}"
   logs_processor = OpenTelemetry::SDK::Logs::Export::BatchLogRecordProcessor.new(
     OpenTelemetry::Exporter::OTLP::Logs::LogsExporter.new(
-      endpoint: logs_endpoint,
-      compression: 'none'
+      endpoint: logs_endpoint
     )
   )
   $logger_provider.add_log_record_processor(logs_processor)
